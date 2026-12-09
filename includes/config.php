@@ -19,6 +19,7 @@ define('OFFICE_ADDRESS', '381/0/2, Peragus Junction Road, Wennappuwa');
 define('OFFICE_POSTCODE', '61170');
 define('OFFICE_COUNTRY', 'Sri Lanka');
 define('LOGO_PATH', 'assets/images/logo.jpg');
+define('LOGO_SM_PATH', 'assets/images/logo-sm.jpg');
 
 // MySQL / phpMyAdmin Database Configuration (XAMPP Defaults)
 define('DB_HOST', '127.0.0.1');

@@ -52,7 +52,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['newsletter_submit']))
         <div class="footer-grid">
             <div class="footer-col footer-col--brand">
                 <a href="index.php" class="footer-brand">
-                    <img src="<?= e(LOGO_PATH) ?>" alt="<?= e(SITE_NAME) ?> Logo" class="footer-brand__logo">
+                    <img src="<?= e(LOGO_SM_PATH) ?>" alt="<?= e(SITE_NAME) ?> Logo" class="footer-brand__logo" width="54" height="54" loading="lazy" decoding="async">
                     <div>
                         <span class="footer-brand__name">Tranquil Bay Seafoods</span>
                         <span class="footer-brand__since">A Family Legacy Since 1950</span>
@@ -182,6 +182,6 @@ if (!empty($submitSuccess)) {
     </svg>
 </a>
 
-<script src="assets/js/main.js"></script>
+<script src="assets/js/main.js" defer></script>
 </body>
 </html>

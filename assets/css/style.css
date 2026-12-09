@@ -2328,7 +2328,7 @@ h1, h2, h3, h4 {
     position: absolute;
     inset: -4%;
     background:
-        url('assets/images/hero-ocean.jpg') center / cover no-repeat;
+        url('../images/hero-ocean.jpg') center / cover no-repeat;
     transform: scale(1.08);
     animation: loaderKenBurns 4.5s ease-out forwards;
     filter: saturate(1.05) brightness(0.55);

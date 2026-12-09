@@ -4,6 +4,61 @@ declare(strict_types=1);
 require_once __DIR__ . '/db.php';
 
 /**
+ * Resize and recompress an uploaded image in place (keeps original path/extension).
+ */
+function optimize_uploaded_image(string $path, string $mime, int $maxWidth = 1600, int $quality = 75): void
+{
+    if (!is_file($path) || !extension_loaded('gd')) {
+        return;
+    }
+
+    $src = null;
+    if ($mime === 'image/jpeg') {
+        $src = @imagecreatefromjpeg($path);
+    } elseif ($mime === 'image/png') {
+        $src = @imagecreatefrompng($path);
+    } elseif ($mime === 'image/webp' && function_exists('imagecreatefromwebp')) {
+        $src = @imagecreatefromwebp($path);
+    }
+
+    if (!$src) {
+        return;
+    }
+
+    $w = imagesx($src);
+    $h = imagesy($src);
+    $newW = $w;
+    $newH = $h;
+
+    if ($w > $maxWidth) {
+        $newW = $maxWidth;
+        $newH = (int) max(1, round($h * ($maxWidth / $w)));
+        $dst = imagecreatetruecolor($newW, $newH);
+
+        if ($mime === 'image/png' || $mime === 'image/webp') {
+            imagealphablending($dst, false);
+            imagesavealpha($dst, true);
+            $transparent = imagecolorallocatealpha($dst, 0, 0, 0, 127);
+            imagefilledrectangle($dst, 0, 0, $newW, $newH, $transparent);
+        }
+
+        imagecopyresampled($dst, $src, 0, 0, 0, 0, $newW, $newH, $w, $h);
+        imagedestroy($src);
+        $src = $dst;
+    }
+
+    if ($mime === 'image/jpeg') {
+        imagejpeg($src, $path, $quality);
+    } elseif ($mime === 'image/png') {
+        imagepng($src, $path, 6);
+    } elseif ($mime === 'image/webp' && function_exists('imagewebp')) {
+        imagewebp($src, $path, $quality);
+    }
+
+    imagedestroy($src);
+}
+
+/**
  * Fetch products from MySQL (or fallback if DB unavailable).
  */
 function fetch_products(?string $species = null): array
@@ -384,6 +439,12 @@ function upload_banner_image(array $file, string $title = ''): array
     if (!move_uploaded_file($tmpPath, $destPath)) {
         return ['ok' => false, 'message' => 'Failed to save uploaded image file.'];
     }
+
+    // Compress / resize uploaded banners so the home slider stays fast
+    optimize_uploaded_image($destPath, $mime, 1600, 75);
+
+    // Compress / resize uploaded banners so the home hero stays fast
+    optimize_uploaded_image($destPath, $mime, 1600, 75);
 
     $pdo = get_db_connection();
     if (!$pdo instanceof PDO) {

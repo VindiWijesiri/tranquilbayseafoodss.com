@@ -264,7 +264,7 @@ $subscriberCount = $isAdmin ? count_newsletter_subscribers() : 0;
                             <div class="admin-banners-grid">
                                 <?php foreach ($banners as $b): ?>
                                     <div class="admin-banner-item">
-                                        <img src="<?= e($b['image_path']) ?>" alt="<?= e($b['title'] ?? 'Home Banner') ?>">
+                                        <img src="<?= e($b['image_path']) ?>" alt="<?= e($b['title'] ?? 'Home Banner') ?>" loading="lazy" decoding="async">
                                         <div class="admin-banner-item__body">
                                             <strong><?= e($b['title'] ?: 'Home Banner #' . (int) $b['id']) ?></strong>
                                             <span><?= e($b['image_path']) ?></span>

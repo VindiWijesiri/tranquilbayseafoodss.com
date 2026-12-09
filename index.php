@@ -5,6 +5,11 @@ $pageTitle = 'Tranquil Bay Seafoods — Premium Seafood from Sri Lanka (Since 19
 $pageDescription = 'Tranquil Bay Seafoods is a family-owned Sri Lankan seafood exporter since 1950, delivering Yellowfin Tuna and Swordfish to global markets.';
 $currentPage = 'index.php';
 
+require_once __DIR__ . '/includes/functions.php';
+
+$banners = fetch_banners();
+$preloadImage = $banners[0]['image_path'] ?? 'assets/images/hero-ocean.jpg';
+
 require_once __DIR__ . '/includes/header.php';
 
 $products = fetch_products();
@@ -45,14 +50,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['testimonial_submit'])
 }
 
 $testimonials = fetch_testimonials(12);
-$banners = fetch_banners();
 ?>
 
 <!-- HERO SECTION (Swapping Banner Carousel) -->
 <section class="hero" id="heroBanner">
     <div class="hero__slides" aria-hidden="true">
         <?php foreach ($banners as $bIdx => $banner): ?>
-            <div class="hero__slide <?= $bIdx === 0 ? 'is-active' : '' ?>" style="background-image: url('<?= e($banner['image_path']) ?>');"></div>
+            <?php if ($bIdx === 0): ?>
+                <div class="hero__slide is-active" style="background-image: url('<?= e($banner['image_path']) ?>');"></div>
+            <?php else: ?>
+                <div class="hero__slide" data-bg="<?= e($banner['image_path']) ?>"></div>
+            <?php endif; ?>
         <?php endforeach; ?>
     </div>
     <div class="hero__overlay" aria-hidden="true"></div>
@@ -81,7 +89,7 @@ $banners = fetch_banners();
 
         <aside class="hero__card reveal-up" style="--delay: 0.15s;" aria-label="Company Highlights">
             <div class="hero__card-head">
-                <img src="<?= e(LOGO_PATH) ?>" alt="<?= e(SITE_NAME) ?>" class="hero__card-logo">
+                <img src="<?= e(LOGO_SM_PATH) ?>" alt="<?= e(SITE_NAME) ?>" class="hero__card-logo" width="52" height="52" decoding="async">
                 <div>
                     <span class="hero__card-kicker">Sri Lankan Export Heritage</span>
                     <strong>Founded by <?= e(SITE_FOUNDER) ?></strong>
@@ -178,7 +186,7 @@ $banners = fetch_banners();
     <div class="container about-preview__grid">
         <div class="about-preview__media reveal-up">
             <div class="media-frame">
-                <img src="assets/images/about-ice.jpg" alt="Fresh Yellowfin Tuna loins and Swordfish on crushed ice">
+                <img src="assets/images/about-ice.jpg" alt="Fresh Yellowfin Tuna loins and Swordfish on crushed ice" loading="lazy" decoding="async" width="1200" height="800">
                 <div class="media-frame__badge">
                     <span class="media-frame__year">1950</span>
                     <span>Founded by <?= e(SITE_FOUNDER) ?></span>
@@ -220,7 +228,7 @@ $banners = fetch_banners();
         <!-- Two Primary Species Feature Cards (Matching Sample Layout + Modern Depth) -->
         <div class="species-grid">
             <article class="species-card reveal-up">
-                <div class="species-card__bg" style="background-image: url('assets/images/product-tuna.jpg');" aria-hidden="true"></div>
+                <div class="species-card__bg" data-bg="assets/images/product-tuna.jpg" aria-hidden="true"></div>
                 <div class="species-card__overlay" aria-hidden="true"></div>
                 <div class="species-card__body">
                     <span class="species-card__sci">Thunnus albacares</span>
@@ -243,7 +251,7 @@ $banners = fetch_banners();
             </article>
 
             <article class="species-card reveal-up" style="--delay: 0.12s;">
-                <div class="species-card__bg" style="background-image: url('assets/images/product-swordfish.jpg');" aria-hidden="true"></div>
+                <div class="species-card__bg" data-bg="assets/images/product-swordfish.jpg" aria-hidden="true"></div>
                 <div class="species-card__overlay" aria-hidden="true"></div>
                 <div class="species-card__body">
                     <span class="species-card__sci">Xiphias gladius</span>

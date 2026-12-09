@@ -22,7 +22,7 @@ require_once __DIR__ . '/includes/header.php';
     <div class="container story-grid">
         <div class="story-media reveal-up">
             <div class="media-frame">
-                <img src="assets/images/about-ice.jpg" alt="Freshly prepared Sri Lankan Yellowfin Tuna and Swordfish">
+                <img src="assets/images/about-ice.jpg" alt="Freshly prepared Sri Lankan Yellowfin Tuna and Swordfish" loading="lazy" decoding="async" width="1200" height="800">
                 <div class="media-frame__badge">
                     <span class="media-frame__year">1950</span>
                     <span>Founded by <?= e(SITE_FOUNDER) ?></span>

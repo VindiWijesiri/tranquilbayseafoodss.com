@@ -74,7 +74,7 @@ $interestOptions = [
         <!-- Direct Contact Card -->
         <aside class="contact-info-card reveal-up">
             <div class="contact-info-card__brand">
-                <img src="<?= e(LOGO_PATH) ?>" alt="<?= e(SITE_NAME) ?> Logo">
+                <img src="<?= e(LOGO_SM_PATH) ?>" alt="<?= e(SITE_NAME) ?> Logo" width="80" height="80" loading="lazy" decoding="async">
                 <div>
                     <span class="eyebrow eyebrow--gold">DIRECT TRADE DESK</span>
                     <h2><?= e(SITE_NAME) ?></h2>

@@ -45,7 +45,7 @@ $products = fetch_products($activeSpecies === 'All' ? null : $activeSpecies);
             <?php foreach ($products as $index => $product): ?>
                 <article class="catalog-card reveal-up" style="--delay: <?= number_format($index * 0.08, 2) ?>s;">
                     <div class="catalog-card__media">
-                        <img src="<?= e($product['image_path']) ?>" alt="<?= e($product['name']) ?>">
+                        <img src="<?= e($product['image_path']) ?>" alt="<?= e($product['name']) ?>" loading="lazy" decoding="async" width="800" height="600">
                         <span class="catalog-card__badge"><?= e($product['species']) ?></span>
                     </div>
 

@@ -2,7 +2,7 @@
  * Tranquil Bay Seafoods — UI Interactions, Animations & Form Validation
  */
 
-// Home page brand intro — curtain lift into the hero
+// Home page brand intro — short intro, do NOT wait for all page images
 (() => {
     const loader = document.getElementById('pageLoader');
     if (!loader) return;
@@ -19,7 +19,7 @@
         window.setTimeout(() => loader.remove(), 1000);
     };
 
-    const minMs = 2200;
+    const minMs = 900;
     const started = Date.now();
 
     const finish = () => {
@@ -27,15 +27,52 @@
         window.setTimeout(hideLoader, wait);
     };
 
-    if (document.readyState === 'complete') {
+    // Prefer first hero image decode; fall back quickly
+    const firstHero = document.querySelector('.hero__slide.is-active');
+    const bg = firstHero ? getComputedStyle(firstHero).backgroundImage : '';
+    const match = bg && bg !== 'none' ? bg.match(/url\(["']?(.*?)["']?\)/) : null;
+
+    if (match && match[1]) {
+        const img = new Image();
+        img.onload = finish;
+        img.onerror = finish;
+        img.src = match[1];
+    } else if (document.readyState === 'interactive' || document.readyState === 'complete') {
         finish();
     } else {
-        window.addEventListener('load', finish, { once: true });
+        document.addEventListener('DOMContentLoaded', finish, { once: true });
     }
-    window.setTimeout(hideLoader, 5000);
+
+    window.setTimeout(hideLoader, 2200);
 })();
 
 document.addEventListener('DOMContentLoaded', () => {
+    // Lazy-load CSS background images (exclude hero slides — those load on demand)
+    const applyBg = (el) => {
+        const src = el.getAttribute('data-bg');
+        if (!src) return;
+        el.style.backgroundImage = `url('${src}')`;
+        el.removeAttribute('data-bg');
+    };
+
+    const lazyBgs = document.querySelectorAll('[data-bg]:not(.hero__slide)');
+    if ('IntersectionObserver' in window && lazyBgs.length) {
+        const bgObserver = new IntersectionObserver(
+            (entries, obs) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        applyBg(entry.target);
+                        obs.unobserve(entry.target);
+                    }
+                });
+            },
+            { rootMargin: '200px 0px' }
+        );
+        lazyBgs.forEach((el) => bgObserver.observe(el));
+    } else {
+        lazyBgs.forEach(applyBg);
+    }
+
     // 0. Home Hero Banner Image Swapper
     const heroBanner = document.getElementById('heroBanner');
     if (heroBanner) {
@@ -45,10 +82,22 @@ document.addEventListener('DOMContentLoaded', () => {
             let current = 0;
             let timerId = null;
 
+            const ensureSlideBg = (slide) => {
+                if (slide && slide.hasAttribute('data-bg')) {
+                    applyBg(slide);
+                }
+            };
+
+            // Prefetch only the upcoming slide, not the whole gallery
+            ensureSlideBg(slides[1]);
+
             const goToSlide = (idx) => {
                 slides[current].classList.remove('is-active');
                 if (dots[current]) dots[current].classList.remove('is-active');
                 current = (idx + slides.length) % slides.length;
+                ensureSlideBg(slides[current]);
+                const next = slides[(current + 1) % slides.length];
+                ensureSlideBg(next);
                 slides[current].classList.add('is-active');
                 if (dots[current]) dots[current].classList.add('is-active');
             };
