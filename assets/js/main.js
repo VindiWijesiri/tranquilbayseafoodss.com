@@ -1,6 +1,40 @@
 /**
  * Tranquil Bay Seafoods — UI Interactions, Animations & Form Validation
  */
+
+// Home page brand intro — curtain lift into the hero
+(() => {
+    const loader = document.getElementById('pageLoader');
+    if (!loader) return;
+
+    document.body.classList.add('is-loading');
+    let done = false;
+
+    const hideLoader = () => {
+        if (done) return;
+        done = true;
+        loader.classList.add('is-done');
+        loader.setAttribute('aria-busy', 'false');
+        document.body.classList.remove('is-loading');
+        window.setTimeout(() => loader.remove(), 1000);
+    };
+
+    const minMs = 2200;
+    const started = Date.now();
+
+    const finish = () => {
+        const wait = Math.max(0, minMs - (Date.now() - started));
+        window.setTimeout(hideLoader, wait);
+    };
+
+    if (document.readyState === 'complete') {
+        finish();
+    } else {
+        window.addEventListener('load', finish, { once: true });
+    }
+    window.setTimeout(hideLoader, 5000);
+})();
+
 document.addEventListener('DOMContentLoaded', () => {
     // 0. Home Hero Banner Image Swapper
     const heroBanner = document.getElementById('heroBanner');
@@ -316,5 +350,51 @@ document.addEventListener('DOMContentLoaded', () => {
                 emailInput.style.borderColor = '#FCA5A5';
             }
         });
+    }
+
+    // 7. Success Submission Overlay (inquiry / feedback / newsletter)
+    const successOverlay = document.getElementById('successOverlay');
+    if (successOverlay) {
+        const closeSuccess = () => {
+            successOverlay.classList.remove('is-open');
+            successOverlay.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+        };
+
+        document.body.style.overflow = 'hidden';
+
+        const closeBtn = document.getElementById('closeSuccessOverlay');
+        const okBtn = document.getElementById('successOverlayOk');
+        if (closeBtn) closeBtn.addEventListener('click', closeSuccess);
+        if (okBtn) okBtn.addEventListener('click', closeSuccess);
+
+        successOverlay.addEventListener('click', (e) => {
+            if (e.target === successOverlay) closeSuccess();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && successOverlay.classList.contains('is-open')) {
+                closeSuccess();
+            }
+        });
+
+        // Auto-dismiss after loader finishes (home) or immediately elsewhere
+        const startAutoClose = () => window.setTimeout(closeSuccess, 6000);
+        const pageLoader = document.getElementById('pageLoader');
+        if (pageLoader && !pageLoader.classList.contains('is-done')) {
+            const watch = new MutationObserver(() => {
+                if (pageLoader.classList.contains('is-done') || !document.contains(pageLoader)) {
+                    watch.disconnect();
+                    startAutoClose();
+                }
+            });
+            watch.observe(pageLoader, { attributes: true, attributeFilter: ['class'] });
+            window.setTimeout(() => {
+                watch.disconnect();
+                startAutoClose();
+            }, 5500);
+        } else {
+            startAutoClose();
+        }
     }
 });

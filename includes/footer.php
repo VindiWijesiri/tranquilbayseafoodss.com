@@ -40,8 +40,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['newsletter_submit']))
                            required>
                     <button type="submit" class="btn btn-gold">Subscribe</button>
                 </div>
-                <?php if ($newsletterFeedback !== null): ?>
-                    <p class="newsletter-msg <?= $newsletterFeedback['ok'] ? 'is-success' : 'is-error' ?>">
+                <?php if ($newsletterFeedback !== null && empty($newsletterFeedback['ok'])): ?>
+                    <p class="newsletter-msg is-error">
                         <?= e($newsletterFeedback['message']) ?>
                     </p>
                 <?php endif; ?>
@@ -68,7 +68,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['newsletter_submit']))
                 </div>
             </div>
 
-            <div class="footer-col">
+            <div class="footer-col footer-col--nav">
                 <h4 class="footer-heading">Navigation</h4>
                 <ul class="footer-links">
                     <li><a href="index.php">Home</a></li>
@@ -80,7 +80,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['newsletter_submit']))
                 </ul>
             </div>
 
-            <div class="footer-col">
+            <div class="footer-col footer-col--products">
                 <h4 class="footer-heading">Product Range</h4>
                 <ul class="footer-links">
                     <li><a href="products.php?species=Yellowfin+Tuna">Tuna Loins (Yellowfin)</a></li>
@@ -92,14 +92,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['newsletter_submit']))
                 <p class="footer-hubs">Daluwa &bull; Trincomalee &bull; Mullaitivu</p>
             </div>
 
-            <div class="footer-col">
+            <div class="footer-col footer-col--contact">
                 <h4 class="footer-heading">Head Office &amp; Contact</h4>
                 <ul class="footer-contact">
-                    <li>
+                    <li class="footer-contact__person">
                         <strong>Contact Person:</strong>
                         <span><?= e(CONTACT_PERSON) ?></span>
                     </li>
-                    <li>
+                    <li class="footer-contact__address">
                         <strong>Address:</strong>
                         <span><?= e(OFFICE_ADDRESS) ?>, <?= e(OFFICE_POSTCODE) ?>, <?= e(OFFICE_COUNTRY) ?></span>
                     </li>
@@ -125,6 +125,49 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['newsletter_submit']))
         </div>
     </div>
 </footer>
+
+<?php
+// Unified success overlay for all public form submissions
+$successOverlayTitle = '';
+$successOverlayMessage = '';
+$showSuccessOverlay = false;
+
+if (!empty($submitSuccess)) {
+    $showSuccessOverlay = true;
+    $successOverlayTitle = 'Inquiry Received';
+    $successOverlayMessage = 'Thank you! Your inquiry has been received and saved. ' . CONTACT_PERSON . ' will respond to your email or WhatsApp shortly.';
+} elseif (!empty($feedbackSuccess)) {
+    $showSuccessOverlay = true;
+    $successOverlayTitle = 'Feedback Published';
+    $successOverlayMessage = 'Thank you! Your feedback has been published to our testimonials.';
+} elseif (is_array($newsletterFeedback ?? null) && !empty($newsletterFeedback['ok'])) {
+    $showSuccessOverlay = true;
+    $successOverlayTitle = 'Subscribed';
+    $successOverlayMessage = (string) ($newsletterFeedback['message'] ?? 'Thank you for subscribing to our export updates.');
+}
+?>
+
+<?php if ($showSuccessOverlay): ?>
+<div class="modal-overlay success-overlay is-open"
+     id="successOverlay"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="successOverlayTitle"
+     aria-hidden="false">
+    <div class="modal-dialog success-overlay__dialog">
+        <button type="button" class="modal-close" id="closeSuccessOverlay" aria-label="Close success message">&times;</button>
+        <div class="success-overlay__icon" aria-hidden="true">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M8 12.5l2.5 2.5L16 9"/>
+            </svg>
+        </div>
+        <h3 id="successOverlayTitle"><?= e($successOverlayTitle) ?></h3>
+        <p class="success-overlay__message"><?= e($successOverlayMessage) ?></p>
+        <button type="button" class="btn btn-primary" id="successOverlayOk">Continue</button>
+    </div>
+</div>
+<?php endif; ?>
 
 <!-- Floating WhatsApp Button (+94763130014) -->
 <a href="https://wa.me/<?= e(WHATSAPP_NUMBER) ?>?text=Hello%20Tranquil%20Bay%20Seafoods%2C%20I%20would%20like%20to%20inquire%20about%20your%20seafood%20export%20products."

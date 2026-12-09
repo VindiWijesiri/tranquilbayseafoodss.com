@@ -139,7 +139,7 @@ $subscriberCount = $isAdmin ? count_newsletter_subscribers() : 0;
 
                         <div class="form-group">
                             <label for="admin_user">Username</label>
-                            <input type="text" id="admin_user" name="username" required autocomplete="username" placeholder="admin">
+                            <input type="text" id="admin_user" name="username" required autocomplete="username" placeholder="Username">
                         </div>
 
                         <div class="form-group">
@@ -149,7 +149,6 @@ $subscriberCount = $isAdmin ? count_newsletter_subscribers() : 0;
 
                         <button type="submit" class="btn btn-primary btn-block">Sign In to Dashboard</button>
                     </form>
-                    <p class="admin-hint">Default credentials: <code>admin</code> / <code>Tranquil@1950</code> (configurable in <code>includes/config.php</code>).</p>
                 </div>
             </div>
         <?php else: ?>

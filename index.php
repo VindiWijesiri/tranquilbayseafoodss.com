@@ -330,12 +330,6 @@ $banners = fetch_banners();
             </p>
         </div>
 
-        <?php if ($feedbackSuccess): ?>
-            <div class="alert alert--success testimonial-alert" role="status">
-                Thank you! Your feedback has been published to our testimonials.
-            </div>
-        <?php endif; ?>
-
         <!-- Single-Card One-by-One Testimonial Carousel -->
         <div class="testimonial-carousel reveal-up" id="testimonialCarousel">
             <?php if (empty($testimonials)): ?>

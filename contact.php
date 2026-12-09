@@ -119,12 +119,6 @@ $interestOptions = [
             <h2>Send an Export Inquiry</h2>
             <p class="contact-form-card__sub">All fields marked with <span class="req">*</span> are required. Inquiries are stored securely for prompt follow-up.</p>
 
-            <?php if ($submitSuccess): ?>
-                <div class="alert alert--success" role="status">
-                    <strong>Thank you!</strong> Your inquiry has been received and saved. <?= e(CONTACT_PERSON) ?> will respond to your email or WhatsApp shortly.
-                </div>
-            <?php endif; ?>
-
             <?php if ($submitBannerError !== ''): ?>
                 <div class="alert alert--error" role="alert">
                     <?= e($submitBannerError) ?>

@@ -31,6 +31,22 @@ $navItems = [
 </head>
 <body class="page-<?= e(pathinfo($currentPage, PATHINFO_FILENAME)) ?>">
 
+<?php if (($currentPage ?? '') === 'index.php'): ?>
+<!-- Home Page Brand Intro -->
+<div class="page-loader" id="pageLoader" aria-live="polite" aria-busy="true">
+    <div class="page-loader__bg" aria-hidden="true"></div>
+    <div class="page-loader__veil" aria-hidden="true"></div>
+    <div class="page-loader__inner">
+        <img src="<?= e(LOGO_PATH) ?>" alt="<?= e(SITE_NAME) ?>" class="page-loader__logo" width="480" height="480">
+        <div class="page-loader__meta">
+            <span class="page-loader__line" aria-hidden="true"></span>
+            <p>Since <?= e(SITE_FOUNDED) ?> &middot; Sri Lanka</p>
+            <span class="page-loader__line" aria-hidden="true"></span>
+        </div>
+    </div>
+</div>
+<?php endif; ?>
+
 <!-- Top Heritage Info Bar (Desktop) -->
 <div class="top-bar">
     <div class="container top-bar__inner">
