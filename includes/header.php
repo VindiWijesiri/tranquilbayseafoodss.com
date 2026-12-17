@@ -28,9 +28,12 @@ $navItems = [
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/style.css?v=20261217b">
+    <?php if (($currentPage ?? '') === 'index.php'): ?>
+        <link rel="preload" as="image" href="<?= e(LOGO_PATH) ?>" fetchpriority="high">
+    <?php endif; ?>
     <?php if (!empty($preloadImage)): ?>
-        <link rel="preload" as="image" href="<?= e($preloadImage) ?>" fetchpriority="high">
+        <link rel="preload" as="image" href="<?= e($preloadImage) ?>"<?= (($currentPage ?? '') === 'index.php') ? '' : ' fetchpriority="high"' ?>>
     <?php endif; ?>
 </head>
 <body class="page-<?= e(pathinfo($currentPage, PATHINFO_FILENAME)) ?>">
@@ -41,7 +44,7 @@ $navItems = [
     <div class="page-loader__bg" aria-hidden="true"></div>
     <div class="page-loader__veil" aria-hidden="true"></div>
     <div class="page-loader__inner">
-        <img src="<?= e(LOGO_SM_PATH) ?>" alt="<?= e(SITE_NAME) ?>" class="page-loader__logo" width="216" height="216" decoding="async">
+        <img src="<?= e(LOGO_PATH) ?>" alt="<?= e(SITE_NAME) ?>" class="page-loader__logo" width="512" height="512" decoding="async" fetchpriority="high">
         <div class="page-loader__meta">
             <span class="page-loader__line" aria-hidden="true"></span>
             <p>Since <?= e(SITE_FOUNDED) ?> &middot; Sri Lanka</p>

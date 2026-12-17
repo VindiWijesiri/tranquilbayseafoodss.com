@@ -11,7 +11,7 @@ define('SITE_TAGLINE', 'A Family Legacy Since 1950');
 define('SITE_FOUNDED', '1950');
 define('SITE_FOUNDER', 'Betty Peiris');
 define('CONTACT_PERSON', 'Sadeesh Wimukthi Peiris');
-define('CONTACT_EMAIL', 'sadeeshpeiris123@gmail.com');
+define('CONTACT_EMAIL', 'info@tranquilbayseafoods.com');
 define('CONTACT_PHONE_LOCAL', '0763130014');
 define('CONTACT_PHONE_INTL', '+94 76 313 0014');
 define('WHATSAPP_NUMBER', '94763130014'); // +94763130014 without + for wa.me
